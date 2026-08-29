@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
   :root {
     --bg: #090c15;
@@ -84,10 +85,9 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .nav-brand .mark {
-    width: 30px; height: 30px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--mint-solid), var(--periwinkle));
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: #08101a;
+    width: 32px; height: 32px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 1px solid var(--border-strong);
   }
   .nav-brand .name { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--text); }
   .nav-links { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
@@ -117,6 +117,18 @@
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
     .hero-art { order: -1; max-width: 380px; margin: 0 auto; }
+  }
+
+  .avatar {
+    width: 92px; height: 92px; border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--mint-solid), var(--periwinkle));
+    margin: 0 0 20px;
+  }
+  .avatar img {
+    width: 100%; height: 100%; border-radius: 50%;
+    object-fit: cover; display: block;
+    border: 3px solid var(--bg);
   }
 
   .kicker {
@@ -375,14 +387,14 @@
   <nav class="nav">
     <div class="wrap">
       <a href="#top" class="nav-brand">
-        <span class="mark">IZ</span>
+        <img class="mark" src="logo.png" alt="IZ logo">
         <span class="name">iqra.dev</span>
       </a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#links">Links</a></li>
-        <li><a href="#posts">Posts</a></li>
+        <li><a href="#posts">Projects</a></li>
       </ul>
     </div>
   </nav>
@@ -390,11 +402,12 @@
   <header class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker"><span class="pulse-dot"></span> Available — Backend AI Engineer Intern, FlyRank AI</p>
+        <div class="avatar"><img src="profile-photo.jpg" alt="Iqra Zulfiqar"></div>
+        <p class="kicker"><span class="pulse-dot"></span>Backend AI Engineering Intern, FlyRank AI</p>
         <h1 class="hero-name">Iqra Zulfiqar</h1>
-        <p class="role-line">Backend AI Engineer Intern at FlyRank AI <span class="accent">/</span> APIs, data, and AI tooling</p>
+        <p class="role-line">Backend AI Engineering Intern at FlyRank AI <span class="accent">/</span> APIs, data, and AI tooling</p>
         <p class="pitch">
-          I build backend systems and AI-integrated services — APIs, databases, and the
+          I build backend systems and AI-integrated services APIs, databases, and the
           infrastructure that holds them together. Currently working in Python, FastAPI,
           PostgreSQL, and Docker, with a growing focus on AI/LLM tooling in production.
         </p>
@@ -435,12 +448,12 @@
       <h2 class="section-title">What I'm building</h2>
       <p>
         I'm a <strong>Backend AI Engineer Intern</strong> at <strong>FlyRank AI</strong>. My recent work spans task and metering APIs built with FastAPI, database migrations
-        from SQLite to PostgreSQL, Docker containerization, and JWT authentication — plus hands-on
+        from SQLite to PostgreSQL, Docker containerization, and JWT authentication plus hands-on
         work integrating AI/LLM tooling into production-style services.
       </p>
       <p>
         I care about systems that are dependable under the hood as much as they are useful on the
-        surface — clean data models, sane error handling, and infrastructure someone else could
+        surface clean data models, sane error handling, and infrastructure someone else could
         actually understand six months from now.
       </p>
     </div>
@@ -506,19 +519,19 @@
   <section class="block reveal" id="posts">
     <div class="wrap">
       <p class="eyebrow">// log</p>
-      <h2 class="section-title">Posts & capstone work</h2>
+      <h2 class="section-title">Projects</h2>
 
       <div class="project-card featured">
         <p class="cap-label"><span class="pulse-dot" style="width:6px;height:6px;"></span> FlyRank Capstone</p>
         <h3>Image Relevance & Auto-Tagging</h3>
         <p class="desc">
-          An AI image understanding and content-matching engine — it tags an image library
+          An AI image understanding and content-matching engine, it tags an image library
           automatically and matches the right image to the right blog post based on meaning,
           not keywords. A red-fox post gets a red-fox photo, never a wolf. When nothing is a
           confident match, it says so instead of guessing.
         </p>
         <p class="result">
-          Top-1 precision: <strong>66.67%</strong> (4/6) on a labeled evaluation set — both
+          Top-1 precision: <strong>66.67%</strong> (4/6) on a labeled evaluation set both
           misses were the guard correctly refusing a low-confidence match rather than guessing wrong.
         </p>
         <div class="project-tags">
