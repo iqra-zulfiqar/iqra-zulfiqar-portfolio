@@ -421,6 +421,29 @@
     background: var(--bg-elev);
   }
 
+  /* ---------- Next up teaser ---------- */
+  .next-up {
+    border: 1px dashed var(--border-strong);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .next-up .tag {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--periwinkle);
+    border: 1px solid var(--periwinkle-border); background: var(--periwinkle-dim);
+    border-radius: 6px; padding: 4px 9px; flex-shrink: 0;
+  }
+  .next-up .info { flex: 1; min-width: 200px; }
+  .next-up .info .name {
+    font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--text);
+    margin: 0 0 3px;
+  }
+  .next-up .info .desc {
+    font-family: var(--font-body); font-size: 13px; color: var(--text-faint); margin: 0;
+  }
+
   /* ---------- Footer ---------- */
   footer { padding: 36px 0 52px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -638,7 +661,7 @@
               <p class="cap-label">Project</p>
               <h3>Task CRUD API</h3>
               <p class="desc">
-                A task management API built in FastAPI, migrated from in-memory storage to SQLite
+                A task management API built in FastAPI migrated from in-memory storage to SQLite
                 to PostgreSQL, containerized with Docker, and secured with Supabase-backed JWT authentication.
               </p>
               <div class="project-tags">
@@ -672,6 +695,14 @@
                 <span class="badge">Web Scraping</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="next-up">
+          <span class="tag">Next up</span>
+          <div class="info">
+            <p class="name">Embeddable Widget & Lead-Capture Platform</p>
+            <p class="desc">Backend AI Engineering capstone, public CORS-safe submission API, rate limiting, geo enrichment with provider fallback, owner dashboard.</p>
           </div>
         </div>
       </div>
